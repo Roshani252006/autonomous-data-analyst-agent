@@ -4,7 +4,7 @@ An AI-powered data analysis application that allows users to upload datasets and
 
 ## 🚀 Live Demo
 
-**Try the application:** [Add Your Streamlit App URL Here]
+**Try the application:** https://autonomous-data-analyst-agent-fkdyjkyy92hrc5e2pfuypj.streamlit.app/
 
 ## ✨ Features
 
