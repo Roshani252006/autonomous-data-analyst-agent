@@ -13,13 +13,18 @@ def get_gemini_client():
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets["GEMINI_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            api_key = None
+
+    if not api_key:
         raise ValueError(
-            "GEMINI_API_KEY not found. Please configure your .env file."
+            "GEMINI_API_KEY not found. Please configure your API key."
         )
 
     return genai.Client(api_key=api_key)
-
-
 # Generate SQL from natural language
 
 def generate_sql(question, df):
